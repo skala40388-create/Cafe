@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONO — Coffee House</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f6f1;
+    color: #40372f;
+    font-family: 'DM Sans', sans-serif;
+}
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f6f1;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eae4da;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #6b5140;
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #62574e;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a17b5b;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background:
+        linear-gradient(90deg, rgba(35,27,21,.67), rgba(35,27,21,.08)),
+        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-label {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.1;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #eee8df;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e8d7c2;
+    color: #49382b;
+    padding: 15px 32px;
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: 600;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #d3b99e;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 90px 10%;
+}
+
+.section-label {
+    color: #a18367;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #44372d;
+}
+
+.section-description {
+    color: #81766b;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    color: #81766b;
+    margin-top: 20px;
+}
+
+/* MENU */
+
+.menu-section {
+    background: #eee9e0;
+    text-align: center;
+}
+
+.menu-section .section-description {
+    margin: 0 auto;
+}
+
+.menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.tab {
+    padding: 11px 25px;
+    border: 1px solid #cfc2b2;
+    background: transparent;
+    color: #645548;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: .3s;
+    font-family: inherit;
+}
+
+.tab.active,
+.tab:hover {
+    background: #725944;
+    color: white;
+    border-color: #725944;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.menu-card {
+    background: #faf8f4;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(67,49,32,.08);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.menu-info {
+    padding: 23px;
+}
+
+.menu-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.menu-info p {
+    color: #93877b;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.menu-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: 700;
+    color: #765a42;
+}
+
+/* HOURS */
+
+.hours-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.hours-card {
+    background: #eee8df;
+    padding: 40px;
+    border-radius: 5px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #f8f6f1;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #c65e4c;
+    border-radius: 50%;
+}
+
+.status.open .status-dot {
+    background: #6c986b;
+}
+
+.day {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #d8cfc3;
+    font-size: 14px;
+}
+
+.day.today {
+    font-weight: 700;
+    color: #9a6d49;
+}
+
+.hours-note {
+    font-size: 12px;
+    color: #8d8175;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* CONTACTS */
+
+.contacts {
+    background: #e8dfd3;
+    text-align: center;
+}
+
+.contacts p {
+    color: #75685b;
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.contacts .btn {
+    margin-top: 20px;
+    background: #725944;
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: #44372d;
+    color: #e9ded1;
+    padding: 35px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+}
+
+footer .logo {
+    color: #e8d7c2;
+    font-size: 23px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .about,
+    .hours-section {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+}
+
+@media (max-width: 550px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 34px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">MONO.</div>
+
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#hours">Часы работы</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-label">Coffee · Comfort · Moments</div>
+
+        <h1>Место, где начинается уют.</h1>
+
+        <p>
+            Ароматный кофе, спокойная атмосфера
+            и маленькие моменты счастья каждый день.
+        </p>
+
+        <a href="#menu" class="btn">Посмотреть меню</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+        alt="Уютная кофейня"
+    >
+
+    <div class="about-text">
+        <div class="section-label">Немного о нас</div>
+
+        <h2 class="section-title">
+            Больше, чем просто кофе
+        </h2>
+
+        <p>
+            MONO — это пространство, в котором хочется
+            замедлиться, насладиться любимым напитком
+            и забыть о городской суете.
+        </p>
+
+        <p>
+            Мы верим, что хороший кофе способен сделать
+            даже самый обычный день немного лучше.
+            Именно поэтому каждая чашка готовится
+            с вниманием к деталям.
+        </p>
+    </div>
+
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+
+    <div class="section-label">Наш ассортимент</div>
+
+    <h2 class="section-title">Меню</h2>
+
+    <p class="section-description">
+        Выбирайте любимый напиток и наслаждайтесь
+        каждым глотком.
+    </p>
+
+    <div class="menu-tabs">
+        <button class="tab active" data-category="all">Всё меню</button>
+        <button class="tab" data-category="coffee">Кофе</button>
+        <button class="tab" data-category="other">Другие напитки</button>
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80" alt="Капучино">
+            <div class="menu-info">
+                <h3>Капучино</h3>
+                <p>Нежная молочная пенка и насыщенный эспрессо.</p>
+                <div class="menu-bottom">
+                    <span class="price">200 ₽</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Латте">
+            <div class="menu-info">
+                <h3>Латте</h3>
+                <p>Мягкий кофейный вкус с большим количеством молока.</p>
+                <div class="menu-bottom">
+                    <span class="price">300 ₽</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="other">
+            <img src="https://images.unsplash.com/photo-1542990253-0b8be2f7b7f4?auto=format&fit=crop&w=700&q=80" alt="Какао">
+            <div class="menu-info">
+                <h3>Какао</h3>
+                <p>Горячий шоколадный напиток для уютного настроения.</p>
+                <div class="menu-bottom">
+                    <span class="price">250 ₽</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WORKING HOURS -->
+
+<section class="hours-section" id="hours">
+
+    <div>
+        <div class="section-label">Ждём вас в гости</div>
+
+        <h2 class="section-title">
+            Время для кофе
+        </h2>
+
+        <p class="section-description">
+            Заглядывайте к нам за любимым напитком.
+            Мы будем рады видеть вас!
+        </p>
+    </div>
+
+    <div class="hours-card">
+
+        <div class="status" id="status">
+            <span class="status-dot"></span>
+            <span id="status-text">Проверяем...</span>
+        </div>
+
+        <div id="schedule">
+
+            <div class="day" data-day="1">
+                <span>Понедельник</span>
+                <span>09:00 — 20:00</span>
+            </div>
+
+            <div class="day" data-day="2">
+                <span>Вторник</span>
+                <span>09:00 — 20:00</span>
+            </div>
+
+            <div class="day" data-day="3">
+                <span>Среда</span>
+                <span>09:00 — 18:00</span>
+            </div>
+
+            <div class="day" data-day="4">
+                <span>Четверг</span>
+                <span>09:00 — 20:00</span>
+            </div>
+
+            <div class="day" data-day="5">
+                <span>Пятница</span>
+                <span>09:00 — 20:00</span>
+            </div>
+
+            <div class="day" data-day="6">
+                <span>Суббота</span>
+                <span>Выходной</span>
+            </div>
+
+            <div class="day" data-day="0">
+                <span>Воскресенье</span>
+                <span>Выходной</span>
+            </div>
+
+        </div>
+
+        <p class="hours-note">
+            * Статус заведения обновляется автоматически
+            в соответствии с текущим временем.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACTS -->
+
+<section class="contacts" id="contacts">
+
+    <div class="section-label">Будем рады встрече</div>
+
+    <h2 class="section-title">Загляните к нам</h2>
+
+    <p>
+        Уютная атмосфера и чашечка любимого кофе
+        уже ждут вас.
+    </p>
+
+    <p>Адрес: ул. Примерная, 15</p>
+    <p>Телефон: +7 (900) 000-00-00</p>
+
+    <a href="tel:+79000000000" class="btn">
+        Связаться с нами
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="logo">MONO.</div>
+    <p>© 2026 MONO Coffee House. Все права защищены.</p>
+    <p>Made with love & coffee ☕</p>
+</footer>
+
+<script>
+
+// MENU FILTER
+
+const tabs = document.querySelectorAll('.tab');
+const cards = document.querySelectorAll('.menu-card');
+
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+
+        tabs.forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+
+        const category = tab.dataset.category;
+
+        cards.forEach(card => {
+            if (
+                category === 'all' ||
+                card.dataset.category === category
+            ) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+    });
+});
+
+
+// AUTOMATIC OPEN / CLOSED STATUS
+
+function updateStatus() {
+
+    const now = new Date();
+
+    // Понедельник = 1, воскресенье = 0
+    const day = now.getDay();
+
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+
+    const currentTime = hours * 60 + minutes;
+
+    const openingTime = 9 * 60;
+
+    // В среду закрываемся в 18:00,
+    // в остальные рабочие дни — в 20:00.
+    const closingTime = day === 3 ? 18 * 60 : 20 * 60;
+
+    const isWorkingDay = day >= 1 && day <= 5;
+
+    const isOpen =
+        isWorkingDay &&
+        currentTime >= openingTime &&
+        currentTime < closingTime;
+
+    const status = document.getElementById('status');
+    const statusText = document.getElementById('status-text');
+
+    if (isOpen) {
+
+        status.classList.add('open');
+
+        statusText.textContent = 'Открыто сейчас';
+
+    } else {
+
+        status.classList.remove('open');
+
+        if (!isWorkingDay) {
+            statusText.textContent = 'Сегодня выходной';
+        } else if (currentTime < openingTime) {
+            statusText.textContent = 'Пока закрыто · Откроемся в 09:00';
+        } else {
+            statusText.textContent = 'Уже закрыто · До завтра!';
+        }
+
+    }
+
+    // Выделяем сегодняшний день в расписании
+    document.querySelectorAll('.day').forEach(item => {
+
+        item.classList.remove('today');
+
+        if (Number(item.dataset.day) === day) {
+            item.classList.add('today');
+        }
+
+    });
+
+}
+
+// Обновляем статус каждую секунду
+updateStatus();
+setInterval(updateStatus, 1000);
+
+</script>
+
+</body>
+</html>
